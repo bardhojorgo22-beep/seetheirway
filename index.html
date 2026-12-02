@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SeeTheirWay — see your design through other eyes</title>
+<meta name="description" content="See your app or poster the way people with color blindness, low vision and dyslexia do.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👁️</text></svg>">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap');
   * { box-sizing:border-box; }
@@ -28,6 +30,8 @@
   .pane h3 { margin:4px 6px 10px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; }
   .view { position:relative; overflow:hidden; border-radius:10px; background:#fff; min-height:260px; }
   .view img { width:100%; display:block; }
+  #simContent { transition: filter .35s ease; }
+  .view { box-shadow: inset 0 0 0 1px #0001; }
   .demo { padding:22px; color:#111; font-size:18px; line-height:1.5; }
   .demo .btnr { display:inline-block; background:#e11d48; color:#fff; padding:8px 14px; border-radius:8px; margin-right:8px; }
   .demo .btng { display:inline-block; background:#16a34a; color:#fff; padding:8px 14px; border-radius:8px; }
@@ -77,7 +81,7 @@
     <div><b>2 · Switch vision modes</b>Compare normal sight with 8 simulations side by side.</div>
     <div><b>3 · Fix what breaks</b>Each mode explains what fails and how designers fix it.</div>
   </div>
-  <footer>SeeTheirWay — Code for Change 2026. Color-blindness matrices are common approximations for design checks, not medical simulations.</footer>
+  <footer>SeeTheirWay — Code for Change 2026 · <a style="color:#7dd3fc" href="https://github.com/bardhojorgo22-beep/seetheirway">Source on GitHub</a>. Color-blindness matrices are common approximations for design checks, not medical simulations.</footer>
 </main>
 <script>
 const MODES = {
