@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeeTheirWay — see your design through other eyes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap');
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, system-ui, Arial, sans-serif; color:#e2e8f0;
+    background: radial-gradient(1200px 600px at 10% -10%, #1e3a8a55, transparent 60%), radial-gradient(900px 500px at 100% 0%, #7c3aed44, transparent 60%), #0b1020; min-height:100vh; }
+  main { max-width:1140px; margin:0 auto; padding:40px 18px 60px; }
+  .tag { display:inline-block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#7dd3fc; border:1px solid #7dd3fc55; padding:5px 10px; border-radius:999px; margin-bottom:14px; }
+  h1 { margin:0; font-family:'Space Grotesk', Inter, sans-serif; font-size:clamp(2.2rem, 5vw, 3.4rem); line-height:1.05;
+    background:linear-gradient(90deg,#f8fafc,#7dd3fc 45%,#c084fc); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color:#cbd5e1; margin:14px 0 22px; max-width:720px; font-size:17px; line-height:1.6; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+  .stat { background:#ffffff0d; border:1px solid #ffffff1a; border-radius:12px; padding:10px 14px; font-size:14px; color:#cbd5e1; }
+  .stat b { display:block; font-family:'Space Grotesk', sans-serif; font-size:22px; color:#f8fafc; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+  button, label.btn { background:#ffffff0f; color:#e2e8f0; border:1px solid #ffffff22; padding:9px 15px; border-radius:999px; cursor:pointer; font-size:14px; font-weight:600; transition:.15s; }
+  button:hover, label.btn:hover { background:#ffffff1f; transform:translateY(-1px); }
+  label.btn.primary { background:linear-gradient(90deg,#38bdf8,#818cf8); color:#0b1020; border:0; }
+  button.on { background:#f8fafc; color:#0b1020; border-color:#f8fafc; }
+  input[type=file] { display:none; }
+  .stage { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:6px; }
+  .pane { background:#ffffff0a; border:1px solid #ffffff1a; border-radius:18px; padding:12px; backdrop-filter:blur(6px); box-shadow:0 20px 50px #0006; }
+  .pane h3 { margin:4px 6px 10px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; }
+  .view { position:relative; overflow:hidden; border-radius:10px; background:#fff; min-height:260px; }
+  .view img { width:100%; display:block; }
+  .demo { padding:22px; color:#111; font-size:18px; line-height:1.5; }
+  .demo .btnr { display:inline-block; background:#e11d48; color:#fff; padding:8px 14px; border-radius:8px; margin-right:8px; }
+  .demo .btng { display:inline-block; background:#16a34a; color:#fff; padding:8px 14px; border-radius:8px; }
+  .demo .chart { display:flex; gap:6px; height:80px; align-items:flex-end; margin-top:14px; }
+  .demo .chart div { flex:1; border-radius:4px 4px 0 0; }
+  #tunnel { position:absolute; inset:0; pointer-events:none; display:none; background:radial-gradient(circle at var(--x,50%) var(--y,50%), transparent 0 90px, rgba(0,0,0,.97) 170px); }
+  #info { margin-top:16px; background:#ffffff0a; border:1px solid #ffffff1a; border-left:5px solid #7dd3fc; padding:16px 20px; border-radius:14px; line-height:1.6; font-size:16px; }
+  #info b { color:#7dd3fc; }
+  .how { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; }
+  .how div { background:#ffffff08; border:1px solid #ffffff14; border-radius:14px; padding:16px; color:#cbd5e1; font-size:14px; line-height:1.5; }
+  .how b { display:block; color:#f8fafc; font-family:'Space Grotesk', sans-serif; font-size:17px; margin-bottom:4px; }
+  footer { margin-top:28px; font-size:13px; color:#64748b; }
+  @media (max-width:760px){ .how { grid-template-columns:1fr; } }
+  @media (max-width:760px){ .stage { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+  <filter id="deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+  <filter id="tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+  <filter id="achromatopsia"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/></filter>
+</svg>
+<main>
+  <span class="tag">Accessibility · Empathy · Design</span>
+  <h1>See your design<br>through their eyes.</h1>
+  <p class="sub">Drop in a screenshot of your app, poster or website and see it the way people with color blindness, cataracts, low vision, tunnel vision or dyslexia do — side by side, in seconds. Your image never leaves your device.</p>
+  <div class="stats">
+    <div class="stat"><b>~1 in 12</b>men are color blind</div>
+    <div class="stat"><b>9</b>vision modes</div>
+    <div class="stat"><b>0</b>uploads — runs in your browser</div>
+  </div>
+
+  <div class="bar">
+    <label class="btn primary">📁 Upload screenshot<input type="file" id="file" accept="image/*"></label>
+    <button onclick="useDemo()">Use demo design</button>
+  </div>
+  <div class="bar" id="modes"></div>
+
+  <div class="stage">
+    <div class="pane"><h3>What you see</h3><div class="view" id="orig"></div></div>
+    <div class="pane"><h3 id="label">What they see</h3><div class="view" id="sim"><div id="simContent"></div><div id="tunnel"></div></div></div>
+  </div>
+  <div id="info"></div>
+  <div class="how">
+    <div><b>1 · Drop a screenshot</b>Any app, poster, slide or website. Or try the built-in checkout demo.</div>
+    <div><b>2 · Switch vision modes</b>Compare normal sight with 8 simulations side by side.</div>
+    <div><b>3 · Fix what breaks</b>Each mode explains what fails and how designers fix it.</div>
+  </div>
+  <footer>SeeTheirWay — Code for Change 2026. Color-blindness matrices are common approximations for design checks, not medical simulations.</footer>
+</main>
+<script>
+const MODES = {
+  normal:        { name:'Normal', css:'none', info:'Typical vision.' },
+  protanopia:    { name:'Protanopia', css:'url(#protanopia)', info:'<b>Red-blind.</b> Reds look dark and muddy; red vs green buttons become hard to tell apart.' },
+  deuteranopia:  { name:'Deuteranopia', css:'url(#deuteranopia)', info:'<b>Green-blind</b> — the most common color blindness. Never use red/green alone to signal error vs success.' },
+  tritanopia:    { name:'Tritanopia', css:'url(#tritanopia)', info:'<b>Blue-blind (rare).</b> Blue and green blur together, yellow looks pinkish.' },
+  achromatopsia: { name:'No color', css:'url(#achromatopsia)', info:'<b>Total color blindness.</b> Only brightness is left. Does your design still work?' },
+  cataract:      { name:'Cataract', css:'blur(2.5px) sepia(.55) brightness(1.08) contrast(.75)', info:'<b>Cataracts</b> — common in older people. Cloudy, yellowed, low contrast. Thin light text disappears.' },
+  lowvision:     { name:'Low vision', css:'blur(5px)', info:'<b>Low vision.</b> Small text is unreadable. Use big fonts and strong contrast.' },
+  tunnel:        { name:'Tunnel vision', css:'none', info:'<b>Tunnel vision</b> (e.g. glaucoma). Move your mouse over the image: only a small area is visible. Key info at the edges gets missed.' },
+  dyslexia:      { name:'Dyslexia', css:'none', info:'<b>Dyslexia</b> (one common experience): letters seem to swap and move. Short sentences, clear fonts and spacing help. Works on the demo design text.' },
+};
+let mode = 'deuteranopia', srcHTML = '';
+const modesEl = document.getElementById('modes');
+for (const [k, m] of Object.entries(MODES)) {
+  const b = document.createElement('button'); b.textContent = m.name; b.dataset.k = k;
+  b.onclick = () => { mode = k; render(); }; modesEl.appendChild(b);
+}
+const demoHTML = `<div class="demo"><h2 style="margin-top:0">Checkout</h2>
+<p>Your order total is <b>€42.00</b>. Fields marked in <span style="color:#e11d48">red</span> have errors.</p>
+<p style="color:#9ca3af;font-size:14px">Small grey print: by paying you accept our terms and the delivery window of 3–5 days.</p>
+<span class="btnr">Cancel</span><span class="btng">Pay now</span>
+<div class="chart"><div style="height:40%;background:#e11d48"></div><div style="height:70%;background:#16a34a"></div><div style="height:55%;background:#f59e0b"></div><div style="height:90%;background:#2563eb"></div><div style="height:30%;background:#a855f7"></div></div></div>`;
+function useDemo(){ srcHTML = demoHTML; render(); }
+document.getElementById('file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { srcHTML = `<img src="${r.result}" alt="uploaded design">`; render(); }; r.readAsDataURL(f);
+};
+let jitter;
+function scramble(el){
+  const walk = n => { if (n.nodeType === 3 && n.textContent.trim()) { n._o = n._o || n.textContent;
+      n.textContent = n._o.replace(/\b(\w)(\w+)(\w)\b/g, (w,a,mid,z) => Math.random() < .35 ? a + mid.split('').sort(() => Math.random()-.5).join('') + z : w)
+        .replace(/[bdpq]/g, c => Math.random() < .3 ? ({b:'d',d:'b',p:'q',q:'p'})[c] : c); }
+    else n.childNodes.forEach(walk); };
+  walk(el);
+}
+function render(){
+  document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.k === mode));
+  document.getElementById('orig').innerHTML = srcHTML;
+  const sc = document.getElementById('simContent'); sc.innerHTML = srcHTML;
+  sc.style.filter = MODES[mode].css;
+  document.getElementById('tunnel').style.display = mode === 'tunnel' ? 'block' : 'none';
+  document.getElementById('label').textContent = 'What they see — ' + MODES[mode].name;
+  document.getElementById('info').innerHTML = MODES[mode].info;
+  clearInterval(jitter);
+  if (mode === 'dyslexia') jitter = setInterval(() => scramble(sc), 700);
+}
+document.getElementById('sim').addEventListener('mousemove', e => {
+  const r = e.currentTarget.getBoundingClientRect(), t = document.getElementById('tunnel');
+  t.style.setProperty('--x', (e.clientX - r.left) + 'px'); t.style.setProperty('--y', (e.clientY - r.top) + 'px');
+});
+useDemo();
+</script>
+</body>
+</html>
